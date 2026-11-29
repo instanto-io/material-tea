@@ -11,9 +11,11 @@ import org.teavm.interop.Async;
 import org.teavm.interop.AsyncCallback;
 import org.teavm.jso.JSBody;
 import org.teavm.jso.JSObject;
+import org.teavm.junit.AsyncEnabled;
 import org.teavm.junit.SkipJVM;
 import org.teavm.junit.TeaVMTestRunner;
 
+@AsyncEnabled
 @RunWith(TeaVMTestRunner.class)
 @SkipJVM
 public class MaterialBrowserCompatibilityTest {
