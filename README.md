@@ -1,12 +1,10 @@
-# Material Widgets for TeaVM
+# Material Tea
 
-Material Widgets runs the original [GWT Material Design](https://github.com/GwtMaterialDesign/gwt-material)
+Material Tea runs the original [GWT Material Design](https://github.com/GwtMaterialDesign/gwt-material)
 Java widgets on TeaVM. It preserves the upstream `gwt.material.design.*`
-packages and adapts the browser integration. This is an independent port;
-`io.instanto` identifies its different publisher.
+packages and adapts the browser integration.
 
-The port is still growing. Check [widget coverage](docs/COMPATIBILITY.md) when
-choosing a feature.
+Check [widget coverage](docs/COMPATIBILITY.md) when choosing a feature.
 
 **[Explore the TeaVM showcase](https://instanto-io.github.io/material-tea/).**
 It runs the adapted upstream example views, including full-page navigation,

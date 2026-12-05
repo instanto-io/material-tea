@@ -18,7 +18,7 @@ checkout first:
 ```sh
 # In teavm-compat, using JDK 21
 mvn clean install
-# In material-widgets
+# In material-tea
 mvn clean verify
 ```
 
