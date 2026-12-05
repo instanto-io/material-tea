@@ -8,7 +8,7 @@ packages and adapts the browser integration. This is an independent port;
 The port is still growing. Check [widget coverage](docs/COMPATIBILITY.md) when
 choosing a feature.
 
-**[Explore the TeaVM showcase](https://instanto-io.github.io/material-widgets/).**
+**[Explore the TeaVM showcase](https://instanto-io.github.io/material-tea/).**
 It runs the adapted upstream example views, including full-page navigation,
 tables and addins. The [showcase guide](docs/SHOWCASE.md) links to the examples,
 their Java source and the upstream demos for comparison.
@@ -103,7 +103,7 @@ describe those requirements.
 
 SpotBugs runs on every build. High-priority findings fail the build, and all findings are included in the workflow summary. SonarQube analysis runs on `main` against the organisation's private instance; maintainers see the gate, coverage and issue counts in the workflow summary. The Sonar quality gate is advisory, so a snapshot still publishes when only that gate fails.
 
-See [Actions](https://github.com/instanto-io/material-widgets/actions) for the latest verification and quality summary.
+See [Actions](https://github.com/instanto-io/material-tea/actions) for the latest verification and quality summary.
 
 ## Upstream credits
 

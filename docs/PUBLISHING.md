@@ -29,8 +29,8 @@ GitHub Actions runs the Java build on local infrastructure and publishes
 development snapshots to packages.instanto.io after CI passes. Maven can run
 offline once its declared dependencies are cached.
 
-The public [Material Widgets repository](https://github.com/instanto-io/material-widgets)
-hosts the [TeaVM showcase](https://instanto-io.github.io/material-widgets/) through
+The public [Material Tea repository](https://github.com/instanto-io/material-tea)
+hosts the [TeaVM showcase](https://instanto-io.github.io/material-tea/) through
 GitHub Actions, with HTTPS enforced.
 
 Verify the deployed catalogue and original widget fixture with the same browser
@@ -38,5 +38,5 @@ checks used locally:
 
 ```sh
 mvn -f browser-tests/pom.xml -Dtest=ShowcaseTest,TeaVmWidgetsTest \
-  -Dmaterial.browser.baseUrl=https://instanto-io.github.io/material-widgets/ test
+  -Dmaterial.browser.baseUrl=https://instanto-io.github.io/material-tea/ test
 ```
