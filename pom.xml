@@ -32,7 +32,6 @@
     <project.build.outputTimestamp>2026-09-08T10:00:00Z</project.build.outputTimestamp>
     <teavm-compat.version>0.1.0-SNAPSHOT</teavm-compat.version><jsinterop-binding-generator.version>${teavm-compat.version}</jsinterop-binding-generator.version>
     <gwt-uibinder-processor.version>${teavm-compat.version}</gwt-uibinder-processor.version>
-    <gwt-user-compat.version>${teavm-compat.version}</gwt-user-compat.version>
     <teavm.optimization>SIMPLE</teavm.optimization>
     <!-- The libraries publish. Showcases, probes and audits set this back to
          true in their own POMs. -->
@@ -50,6 +49,18 @@
   <material-table-demo.revision>d5b7288cd7061f923a3d38469a4d69cb9505f58a</material-table-demo.revision>
   <material-patterns.revision>08f63dd686f72c27b06d2c7ef3abcb25b82308e1</material-patterns.revision>
 </properties>
+  <dependencyManagement>
+    <dependencies>
+      <dependency>
+        <groupId>io.instanto</groupId>
+        <artifactId>teavm-compat-bom</artifactId>
+        <version>${teavm-compat.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
+
 
   <modules>
     <module>material-build</module>

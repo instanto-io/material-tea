@@ -13,12 +13,10 @@
     <dependency>
       <groupId>io.instanto</groupId>
       <artifactId>gwt-api</artifactId>
-      <version>${gwt-user-compat.version}</version>
     </dependency>
     <dependency>
       <groupId>io.instanto</groupId>
       <artifactId>gwt-user-compat</artifactId>
-      <version>${gwt-user-compat.version}</version>
     </dependency>
     <dependency>
       <groupId>org.teavm</groupId>
