@@ -239,6 +239,7 @@ public final class ShowcaseSourcesMojo extends AbstractMojo {
     String token = file.getParent().getFileName().toString();
     if (token.equals("datepicker")) token = "datePicker";
     if (token.equals("radiobutton")) token = "radioButton";
+    if (token.equals("errors")) source = adaptErrorsClearButtons(source);
     cases.append("case \"").append(token).append("\": ");
     if (Set.of("navbar", "sidenavs").contains(token)) {
       Path presenter =
@@ -276,6 +277,45 @@ public final class ShowcaseSourcesMojo extends AbstractMojo {
         .append(rel.substring(0, rel.length() - 5))
         .append("\";\n");
     return source;
+  }
+
+  /**
+   * The upstream Clear buttons only remove error and success labels, so a helper message survives
+   * and the button appears inert. This catalogue makes Clear reset every status message on the
+   * Errors page.
+   */
+  static String adaptErrorsClearButtons(String source) {
+    if (source.contains(".clearHelperText();"))
+      throw new IllegalArgumentException("Errors Clear handlers already clear helper text");
+    var cu = StaticJavaParser.parse(source);
+    var type = cu.getType(0).asClassOrInterfaceDeclaration();
+    int cleared = 0;
+    for (var method : type.getMethods()) {
+      if (!method.getNameAsString().startsWith("onClear")) continue;
+      var statements = method.getBody().orElseThrow().getStatements();
+      for (int index = 0; index < statements.size(); index++) {
+        var statement = statements.get(index);
+        if (!statement.isExpressionStmt()
+            || !statement.asExpressionStmt().getExpression().isMethodCallExpr()) continue;
+        var call = statement.asExpressionStmt().getExpression().asMethodCallExpr();
+        if (!call.getNameAsString().equals("clearStatusText") || !call.getArguments().isEmpty())
+          continue;
+        var receiver =
+            call.getScope()
+                .orElseThrow(
+                    () ->
+                        new IllegalArgumentException(
+                            "Errors Clear handler must call clearStatusText on a field"));
+        statements.add(
+            index + 1, StaticJavaParser.parseStatement(receiver + ".clearHelperText();"));
+        index++;
+        cleared++;
+      }
+    }
+    if (cleared != 9)
+      throw new IllegalArgumentException(
+          "Expected the Errors page Clear buttons to clear nine fields, found " + cleared);
+    return cu.toString();
   }
 
   private static String adaptLocalAssets(String rel, String source) {

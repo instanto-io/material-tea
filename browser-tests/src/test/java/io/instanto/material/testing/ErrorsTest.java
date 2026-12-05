@@ -32,6 +32,15 @@ public class ErrorsTest {
     }
   }
 
+  private static void cleared(Locator section) {
+    assertEquals(
+        0,
+        section
+            .locator(
+                ".field-error-label:visible, .field-success-label:visible, .field-helper-label:visible, .help-description:visible")
+            .count());
+  }
+
   @Test
   public void statusLabelsSwitchClearAndSurviveRemount() throws Exception {
     String[][] examples = {
@@ -64,19 +73,14 @@ public class ErrorsTest {
               button(section, "Success").click();
               message(section, "success", "This is a success message " + example[2]);
               button(section, "Clear").click();
-              assertEquals(
-                  0,
-                  section
-                      .locator(".field-error-label:visible, .field-success-label:visible")
-                      .count());
+              cleared(section);
               button(section, "Helper").click();
               String helper = "This is a helper text for " + example[3];
               message(section, "helper", helper);
               button(section, "Error").click();
               message(section, "error", "This is an error message for " + example[1]);
               button(section, "Clear").click();
-              // Upstream clearStatusText restores configured helper text.
-              message(section, "helper", helper);
+              cleared(section);
             }
             page.locator("a[data-page=button]").click();
             page.waitForSelector("body[data-showcase-page=button]");

@@ -300,6 +300,36 @@ public final class TeaVmSourcesMojo extends AbstractMojo {
         source.replace(
             array,
             "Object rawValues = getJsComboBox().val(); Object[] curVal = rawValues == null ? null : jsinterop.base.Js.asArrayLike(rawValues).asList().toArray();");
+    String setHelper =
+        """
+            @Override
+            public void setHelperText(String helperText) {
+                this.helperText.setText(helperText);
+                addWidget(this.helperText);
+            }
+        """
+            .strip();
+    if (!source.contains(setHelper) || source.indexOf(setHelper) != source.lastIndexOf(setHelper))
+      throw new IllegalArgumentException("Changed combo box helper text");
+    source =
+        source.replace(
+            setHelper,
+            """
+                @Override
+                public void setHelperText(String helperText) {
+                    this.helperText.setVisible(helperText != null);
+                    this.helperText.setText(helperText);
+                    addWidget(this.helperText);
+                }
+
+                @Override
+                public void clearHelperText() {
+                    super.clearHelperText();
+                    this.helperText.setText("");
+                    this.helperText.setVisible(false);
+                }
+            """
+                .strip());
     return source;
   }
 

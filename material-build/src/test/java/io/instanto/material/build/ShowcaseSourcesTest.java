@@ -140,6 +140,41 @@ public class ShowcaseSourcesTest {
   }
 
   @Test
+  public void errorsClearButtonsAlsoClearHelperText() throws Exception {
+    Path file =
+        Path.of(
+            "../target/intake/showcase/src/main/java/gmd/core/demo/client/application/page/errors/ErrorsView.java");
+    String original = Files.readString(file);
+    String adapted = ShowcaseSourcesMojo.adaptErrorsClearButtons(original);
+    var before = StaticJavaParser.parse(original).getType(0).asClassOrInterfaceDeclaration();
+    var after = StaticJavaParser.parse(adapted).getType(0).asClassOrInterfaceDeclaration();
+    int handlers = 0;
+    for (var method : after.getMethods()) {
+      if (!method.getNameAsString().startsWith("onClear")) continue;
+      handlers++;
+      var statements = method.getBody().orElseThrow().getStatements();
+      assertEquals(method.getNameAsString(), 2, statements.size());
+      String status = statements.get(0).asExpressionStmt().getExpression().toString();
+      String helper = statements.get(1).asExpressionStmt().getExpression().toString();
+      String receiver = status.substring(0, status.indexOf('.'));
+      assertEquals(method.getNameAsString(), receiver + ".clearHelperText()", helper);
+    }
+    assertEquals(9, handlers);
+    assertEquals(
+        9,
+        before.getMethods().stream()
+            .filter(m -> m.getNameAsString().startsWith("onClear"))
+            .count());
+    assertThrows(
+        IllegalArgumentException.class, () -> ShowcaseSourcesMojo.adaptErrorsClearButtons(adapted));
+    assertThrows(
+        IllegalArgumentException.class,
+        () ->
+            ShowcaseSourcesMojo.adaptErrorsClearButtons(
+                original.replace("acList.clearStatusText();", "acList.clearStatus();")));
+  }
+
+  @Test
   public void unexpectedInjectionContractsFailInsteadOfLosingBehaviour() {
     String source =
         "class ChangedView extends ViewImpl implements ChangedPresenter.MyView { @Inject ChangedView(Binder binder, Service service) { initWidget(binder.createAndBindUi(this)); service.start(); } }";

@@ -50,6 +50,33 @@ public class MaterialResourcesTest {
   }
 
   @Test
+  public void rangeInitialiserReusesTheWidgetThumbInBothResources() throws Exception {
+    for (String suffix : new String[] {".js", ".min.js"}) {
+      String original =
+          Files.readString(
+              Path.of(
+                  "../target/intake/core/gwt-material/src/main/resources/gwt/material/design/client/resources/js/materialize-0.97.5"
+                      + suffix));
+      boolean minified = suffix.equals(".min.js");
+      String adapted = MaterialResourcesMojo.adaptRange(original, minified);
+      assertTrue(
+          "existing thumbs are retained",
+          adapted.contains(minified ? "siblings(\".thumb\").length" : "siblings('.thumb').length"));
+      assertThrows(
+          IllegalArgumentException.class,
+          () -> MaterialResourcesMojo.adaptRange(adapted, minified));
+      assertThrows(
+          IllegalArgumentException.class,
+          () ->
+              MaterialResourcesMojo.adaptRange(
+                  original.replace(
+                      minified ? "t(this).after(e)" : "$(this).after(thumb);",
+                      minified ? "t(this).after(extra)" : "$(this).after(extra);"),
+                  minified));
+    }
+  }
+
+  @Test
   public void adaptsMediaLifecycleInBothPinnedResources() throws Exception {
     for (String suffix : new String[] {".js", ".min.js"}) {
       String original =

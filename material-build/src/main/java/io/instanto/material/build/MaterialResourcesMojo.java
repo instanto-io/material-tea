@@ -55,7 +55,10 @@ public final class MaterialResourcesMojo extends AbstractMojo {
       boolean minified = name.endsWith(MIN_JS_SUFFIX);
       Files.writeString(
           dest,
-          adaptDatePicker(adaptMedia(adapt(Files.readString(file), minified), minified), minified));
+          adaptRange(
+              adaptDatePicker(
+                  adaptMedia(adapt(Files.readString(file), minified), minified), minified),
+              minified));
     } else if (name.equals("timepicker.js") || name.equals("timepicker.min.js")) {
       Files.writeString(dest, adaptClock(Files.readString(file), name.endsWith(MIN_JS_SUFFIX)));
     } else if (name.equals("croppie.js") || name.equals("croppie.min.js")) {
@@ -153,6 +156,37 @@ public final class MaterialResourcesMojo extends AbstractMojo {
         """
             .formatted(state, picker, jq)
             .strip();
+    return replaceOnce(source, before, after);
+  }
+
+  static String adaptRange(String source, boolean minified) {
+    // MaterialRange creates its own thumb on load. Materialize's document-ready
+    // initialiser runs after the showcase has built its views, so adding another
+    // thumb here leaves the slider with two indicators. The second one does not
+    // follow the pointer and jumps to the edges of the field during a drag.
+    String before =
+        minified
+            ? "t(o).each(function(){var e=t('<span class=\"thumb\"><span class=\"value\"></span></span>');t(this).after(e)});"
+            : """
+            $(range_type).each(function () {
+                  var thumb = $('<span class="thumb"><span class="value"></span></span>');
+                  $(this).after(thumb);
+                });
+            """
+                .strip();
+    String after =
+        minified
+            ? "t(o).each(function(){if(t(this).siblings(\".thumb\").length)return;var e=t('<span class=\"thumb\"><span class=\"value\"></span></span>');t(this).after(e)});"
+            : """
+            $(range_type).each(function () {
+                  if ($(this).siblings('.thumb').length) {
+                    return;
+                  }
+                  var thumb = $('<span class="thumb"><span class="value"></span></span>');
+                  $(this).after(thumb);
+                });
+            """
+                .strip();
     return replaceOnce(source, before, after);
   }
 

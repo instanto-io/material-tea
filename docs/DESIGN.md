@@ -253,10 +253,11 @@ hierarchy; the predefined enum now belongs to the shared package, as in GWT.
 
 The Errors page uses the same construction adapter, retaining its original
 `ErrorsView`, UiBinder template and `EmailValidator`. Its presenter has no extra
-setup. Error, success and helper labels use upstream's existing status mixins;
-`clearStatusText()` restores configured helper text; ComboBox uses a separate
-helper description. The email validator retains upstream's priority over blank
-validation. No separate implementation of the showcase's validators is introduced.
+setup. Error, success and helper labels use upstream's existing status mixins.
+The page's Clear buttons also call `clearHelperText()`, so every status message
+disappears; ComboBox's separate helper description is cleared through the same
+call. The email validator retains upstream's priority over blank validation. No
+separate implementation of the showcase's validators is introduced.
 
 ## Navigation examples
 

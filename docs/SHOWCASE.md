@@ -66,9 +66,9 @@ original contact oracle and chip selection; the published page keeps upstream’
 visibility setting.
 
 The Errors page retains the original email validator and status-message handlers.
-Its Clear buttons remove error and success messages and restore any configured
-helper text, matching upstream behaviour. Combo Box keeps its helper description
-separate from its error/success label.
+Its Clear buttons remove error, success and helper messages. Combo Box keeps its
+helper description separate from its error/success label, and Clear removes it
+too.
 
 ## Full-page navigation examples
 
