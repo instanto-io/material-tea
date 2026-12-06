@@ -22,17 +22,14 @@
     <dependency>
       <groupId>io.instanto</groupId>
       <artifactId>gwt-user-compat</artifactId>
-      <version>${gwt-user-compat.version}</version>
     </dependency>
     <dependency>
       <groupId>io.instanto</groupId>
       <artifactId>elemental2-compat</artifactId>
-      <version>1.2.3-SNAPSHOT</version>
     </dependency>
     <dependency>
       <groupId>io.instanto</groupId>
       <artifactId>jsinterop-base-compat</artifactId>
-      <version>0.1.0-SNAPSHOT</version>
     </dependency>
     <dependency>
       <groupId>com.google.jsinterop</groupId>
